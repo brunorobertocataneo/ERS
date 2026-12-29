@@ -21,10 +21,17 @@ if (themeToggle && themeIcon) {
     themeToggle.addEventListener('click', () => {
         const isLight = !body.classList.contains('light-theme');
         setTheme(isLight);
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        try {
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        } catch {
+            // O tema continua ativo nesta página mesmo sem persistência.
+        }
     });
-    // Persistência do tema
-    if (localStorage.getItem('theme') === 'light') setTheme(true);
+    try {
+        if (localStorage.getItem('theme') === 'light') setTheme(true);
+    } catch {
+        // Continue inicializando a página com o tema padrão.
+    }
 }
 
 // Menu hambúrguer responsivo
@@ -442,7 +449,7 @@ window.onclick = function(event) {
   if (event.target === modal) {
     modal.style.display = "none";
   }
-}
+};
 
 // ERS: entrada suave nas seções e navegação inteligente
 (() => {
