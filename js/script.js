@@ -82,12 +82,18 @@ if (whatsappForm) {
     insuranceType.addEventListener('change', () => {
         insuranceHint.textContent = descriptions[insuranceType.value] || 'Descreva sua necessidade.';
     });
+    const campos = ['nome', 'telefone', 'mensagem'].map(id => document.getElementById(id));
+    campos.forEach(campo => {
+        campo.addEventListener('input', () => campo.setCustomValidity(''));
+    });
     whatsappForm.addEventListener('submit', function(event) {
         event.preventDefault();
+        const valores = campos.map(campo => campo.value.trim());
+        campos.forEach((campo, indice) => {
+            campo.setCustomValidity(valores[indice] ? '' : 'Preencha este campo.');
+        });
         if (!this.reportValidity()) return;
-        const nome = document.getElementById('nome').value.trim();
-        const telefone = document.getElementById('telefone').value.trim();
-        const mensagem = document.getElementById('mensagem').value.trim();
+        const [nome, telefone, mensagem] = valores;
         const modalidade = insuranceType.value;
         const texto = [
             'Olá, equipe ERS! Gostaria de solicitar uma cotação.',
