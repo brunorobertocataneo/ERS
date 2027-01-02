@@ -423,6 +423,8 @@ faqItems.forEach(item => {
     });
 });
 
+let acionadorInformacoesLegais;
+
 function openModal(event, type) {
   event.preventDefault(); // <- Isso evita que o link leve para o topo
 
@@ -443,17 +445,40 @@ function openModal(event, type) {
     `;
   }
 
+  acionadorInformacoesLegais = event.currentTarget;
   modal.style.display = "block";
+  modal.querySelector(".close").focus();
 }
 
 function closeModal() {
   document.getElementById("modal").style.display = "none";
+  acionadorInformacoesLegais?.focus();
+  acionadorInformacoesLegais = null;
 }
+
+document.addEventListener('keydown', (event) => {
+  const modal = document.getElementById("modal");
+  if (modal?.style.display !== "block") return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeModal();
+  } else if (event.key === "Tab") {
+    const controles = modal.querySelectorAll('button:not([disabled]), a[href]');
+    const primeiro = controles[0];
+    const ultimo = controles[controles.length - 1];
+    if (!primeiro) return;
+    if (!modal.contains(document.activeElement) || document.activeElement === (event.shiftKey ? primeiro : ultimo)) {
+      event.preventDefault();
+      (event.shiftKey ? ultimo : primeiro).focus();
+    }
+  }
+});
 
 window.onclick = function(event) {
   var modal = document.getElementById("modal");
   if (event.target === modal) {
-    modal.style.display = "none";
+    closeModal();
   }
 };
 
